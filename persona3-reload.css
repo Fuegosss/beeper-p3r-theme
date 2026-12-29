@@ -1,0 +1,401 @@
+/*
+  PERSONA 3 RELOAD - tema para Beeper Desktop v4 (hecho sobre 4.3.446)
+
+  Aplicar:  barra de comandos > "Reload custom CSS"
+  Quitar:   Settings > Appearance > Custom CSS > Reset CSS
+  Pensado para el modo oscuro de Windows.
+  Sin animaciones ni recursos de internet: todo va dentro de este archivo.
+*/
+
+/* ============ 1. AJUSTES RAPIDOS: cambia solo esto para retocar el tema ============ */
+:root {
+  --p3-abyss: #020a1f;      /* fondo mas oscuro */
+  --p3-navy: #06163a;       /* paneles */
+  --p3-navy-2: #0b2457;     /* menus, tarjetas */
+  --p3-blue: #1467e0;       /* tus mensajes */
+  --p3-cyan: #4ce3ff;       /* acento principal */
+  --p3-white: #f4fbff;      /* texto y seleccion */
+  --p3-ink: #001233;        /* texto sobre cian o blanco */
+  --p3-red: #ff2b4e;        /* acento de seleccion y avisos */
+
+  --p3-slant: 10px;         /* inclinacion de las burbujas (0px = rectas) */
+  --p3-video-height: 220px; /* alto maximo de reels y videos en el chat (Beeper usa 400px) */
+  --p3-blur-list: 0px;      /* blur en la lista de chats, el nombre y el panel (0px = sin blur) */
+  --p3-blur-chat: 5px;      /* blur de privacidad en los mensajes (0px = sin blur) */
+  --p3-display: Bahnschrift, "Arial Narrow", Inter, system-ui, sans-serif;
+
+  /* Fondo del chat: luna, ondas y burbujas. Pon "none" para dejarlo liso */
+  --p3-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%234ce3ff'%3E%3Ccircle cx='390' cy='210' r='188' stroke-opacity='.16' stroke-width='2'/%3E%3Ccircle cx='390' cy='210' r='206' stroke-opacity='.08' stroke-width='10' stroke-dasharray='3 15'/%3E%3Cpath d='M390 210V62M390 210L492 268' stroke-opacity='.16' stroke-width='3'/%3E%3C/g%3E%3Ccircle cx='390' cy='210' r='160' fill='%234ce3ff' fill-opacity='.07'/%3E%3Cg fill='%23020a1f' fill-opacity='.28'%3E%3Ccircle cx='340' cy='160' r='30'/%3E%3Ccircle cx='440' cy='250' r='44'/%3E%3Ccircle cx='350' cy='290' r='18'/%3E%3Ccircle cx='436' cy='128' r='14'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f4fbff' stroke-opacity='.13' stroke-width='2'%3E%3Ccircle cx='96' cy='470' r='16'/%3E%3Ccircle cx='134' cy='424' r='8'/%3E%3Ccircle cx='70' cy='404' r='5'/%3E%3Ccircle cx='176' cy='520' r='10'/%3E%3Ccircle cx='118' cy='356' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ============ 2. TOKENS DE BEEPER ============ */
+:root:root:root,
+:root:root:root body {
+  color-scheme: dark;
+
+  /* Acento */
+  --color-primary: var(--p3-cyan);
+  --color-brand: var(--p3-cyan);
+  --color-outline-variant: #1b5fc4;
+  --color-highlight-reaction: #14499e;
+  --appearance-color-text-on-main: var(--p3-ink);
+  --appearance-color-text-main: var(--p3-cyan);
+  --appearance-color-text-main-disabled: rgb(76 227 255 / .5);
+  --appearance-color-bg-fill-main: var(--p3-cyan);
+  --appearance-color-bg-fill-main-pressed: #a5f2ff;
+  --appearance-color-bg-fill-main-disabled: rgb(76 227 255 / .4);
+  --appearance-color-bg-fill-main-muted: rgb(76 227 255 / .14);
+  --appearance-color-bg-fill-main-muted-pressed: rgb(76 227 255 / .24);
+  --appearance-color-border-main: rgb(76 227 255 / .4);
+  --appearance-color-border-main-emphasis: var(--p3-cyan);
+  --color-base-system-blue-80: #0b4fb8;
+  --color-base-system-blue-90: #1467e0;
+  --color-base-system-blue-100: #2b84f5;
+  --color-base-system-blue-110: #6cc9ff;
+
+  /* Superficies */
+  --appearance-color-bg-primary: var(--p3-navy);
+  --appearance-color-bg-primary-elevated: var(--p3-navy-2);
+  --appearance-color-bg-secondary: #040f2b;
+  --appearance-color-bg-secondary-elevated: var(--p3-navy-2);
+  --color-primary-container: var(--p3-navy);
+  --color-secondary-container: #0f2f6b;
+  --color-container-inside-secondary-container: #174089;
+  --color-tertiary-container: var(--p3-navy-2);
+  --color-background-emoji-mart: var(--p3-navy);
+  --color-background-selected: rgb(76 227 255 / .16);
+  --color-background-scrollbar: rgb(76 227 255 / .35);
+  --color-background-scrollbar-hover: var(--p3-cyan);
+  --audio-bar-bg: var(--p3-navy-2);
+  --audio-bar-border: #1b5fc4;
+  --prefs-well: #030c24;
+
+  /* La rampa de grises pasa a azul marino: menus, inputs y bordes la heredan */
+  --color-base-gray-10: #041030;
+  --color-base-gray-20: #06163a;
+  --color-base-gray-30: #0a2050;
+  --color-base-gray-40: #0f2f6b;
+  --color-base-gray-50: #123675;
+  --color-base-gray-60: #17428c;
+  --color-base-gray-70: #1b4c9e;
+  --color-base-gray-80: #2560b8;
+  --color-base-gray-85: #3472cb;
+  --color-base-gray-90: #5189d6;
+  --color-base-gray-100: #83abe3;
+  --color-base-gray-110: #b0cdf2;
+  --color-base-gray-120: #f4fbff;
+
+  /* Texto y bordes */
+  --color-on-surface: var(--p3-white);
+  --color-on-surface-variant: #9fc3ee;
+  --color-container-content-base-1: #a9cbf3;
+  --color-outline: #2a62b0;
+  --appearance-color-text-primary: var(--p3-white);
+  --appearance-color-text-secondary: #a9cbf3;
+  --appearance-color-text-tertiary: #7ba6dc;
+  --appearance-color-border: rgb(76 227 255 / .2);
+  --appearance-color-border-tertiary: rgb(76 227 255 / .22);
+  --color-text-primary: var(--p3-white);
+  --color-text-secondary: #a9cbf3;
+  --color-text-tertiary: #7ba6dc;
+  --error-color: var(--p3-red);
+  --color-solids-purple: #7fd8ff;   /* nombre del remitente en grupos */
+
+  /* Formas: esquinas rectas */
+  --chat-view-bubble-radius: 2px;
+  --chat-view-bubble-padding-x: 17px;
+  --composer-input-radius-tl: 0px;
+  --composer-input-radius-tr: 0px;
+  --composer-input-radius-br: 0px;
+  --composer-input-radius-bl: 0px;
+  --theme-radius-lg: 3px;
+}
+
+:root:root:root body {
+  /* Los colores de burbuja que elijas por chat siguen teniendo prioridad */
+  --bubble-out-bg: var(--p3-blue);
+  --bubble-out-fg: #fff;
+  --bubble-out-quote-fg: var(--p3-cyan);
+  background: var(--p3-abyss);
+}
+
+::selection { background: var(--p3-cyan); color: var(--p3-ink); }
+.styled-inputs button.primary { color: var(--p3-ink); }
+
+/* ============ 3. FONDOS ============ */
+.home {
+  background:
+    linear-gradient(112deg, transparent 0 58%, rgb(76 227 255 / .07) 58% 66%, transparent 66% 71%, rgb(76 227 255 / .05) 71% 73%, transparent 73%),
+    linear-gradient(170deg, #0b3f95 0%, #07225a 38%, var(--p3-abyss) 100%) !important;
+}
+
+.right-wrapper .right:not(.right-thread, .right-prefs) { background: var(--p3-navy); }
+
+/* Respeta los fondos de pantalla que hayas puesto en un chat */
+.conversation:not(.has-chat-wallpaper) {
+  background:
+    var(--p3-moon) right -70px top -20px / min(620px, 78%) no-repeat,
+    linear-gradient(118deg, transparent 0 62%, rgb(20 103 224 / .2) 62% 78%, transparent 78% 82%, rgb(76 227 255 / .07) 82% 84%, transparent 84%),
+    linear-gradient(180deg, #082458 0%, var(--p3-navy) 45%, var(--p3-abyss) 100%);
+}
+
+.conversation:not(.has-chat-wallpaper) > .panes { background: transparent; }
+
+/* ============ 4. LISTA DE CHATS ============ */
+.ThreadListItem-module__title,
+.PinnedThreadListItem-module__title,
+.CurrentAccountNav-module__accountDisplayName,
+.CurrentAccount-module__accountDisplayName {
+  font-family: var(--p3-display);
+  letter-spacing: .015em;
+  padding-right: .2em;   /* evita recortar la cursiva */
+}
+
+.ThreadListItem-module__isUnread .ThreadListItem-module__title {
+  font-weight: 700;
+  font-style: italic;
+}
+
+.ThreadListItem-module__wrapper:not(.ThreadListItem-module__isSelected):hover::before {
+  content: "";
+  position: absolute;
+  inset: 1px 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(76 227 255 / .2), rgb(76 227 255 / .03));
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+/* Chat seleccionado: placa blanca inclinada con corte rojo */
+.sidebar-thread .ThreadListItem-module__wrapper.ThreadListItem-module__isSelected:not(.ThreadListItem-module__avatarOnly) {
+  --color-on-surface: var(--p3-ink);
+  --color-on-surface-variant: #2a4a7d;
+  --thread-children-text: var(--p3-ink);
+  --thread-children-icon: #2a4a7d;
+  --thread-children-icon-strong: var(--p3-ink);
+  --semantic-colors-text-primary: var(--p3-ink);
+  --semantic-colors-text-secondary: #2a4a7d;
+  --color-primary: #0b4fb8;
+  --appearance-color-text-on-main: #fff;
+  color: var(--p3-ink);
+}
+
+.sidebar-thread .ThreadListItem-module__wrapper.ThreadListItem-module__isSelected:not(.ThreadListItem-module__avatarOnly)::before {
+  border-radius: 0;
+  background: linear-gradient(102deg, var(--p3-red) 0 21px, var(--p3-white) 21px 72%, #b9f3ff 100%);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.ThreadListItem-module__isSelected .ThreadListItem-module__title { font-weight: 700; font-style: italic; }
+.ThreadListItem-module__isSelected .ThreadListItem-module__previewText,
+.ThreadListItem-module__isSelected .ThreadListItem-module__timestamp { opacity: .85; }
+
+.sidebar-thread .PinnedThreadListItem-module__wrapper.PinnedThreadListItem-module__isSelected::before,
+.sidebar-thread .ThreadListItem-module__avatarOnly.ThreadListItem-module__isSelected::before {
+  border-radius: 0;
+  background: linear-gradient(180deg, rgb(76 227 255 / .5), rgb(20 103 224 / .5));
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.PinnedThreadListItem-module__isSelected .PinnedThreadListItem-module__title { color: var(--p3-white); font-weight: 700; }
+
+/* No leidos: rombo y contador recto */
+.ThreadListItem-module__unreadIndicator,
+.PinnedThreadListItem-module__unreadIndicator { border-radius: 0; transform: rotate(45deg); }
+.ThreadListItem-module__unreadCount { border-radius: 0; transform: skewX(-12deg); }
+
+/* ============ 5. CONVERSACION ============ */
+.thread-header-left .thread-header-info {
+  border-radius: 0;
+  outline: none;
+  padding: 6px 18px;
+  background: linear-gradient(90deg, #0b4fb8, var(--p3-navy-2));
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.thread-header-left .thread-header-name {
+  font-family: var(--p3-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: .02em;
+}
+
+.date div {
+  font-family: var(--p3-display);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 0;
+  padding: 3px 14px;
+  transform: skewX(-14deg);
+  color: var(--p3-ink);
+  background: var(--p3-white);
+  border-color: transparent;
+}
+/* La fecha flotante tiene su propio fondo en Beeper */
+.conversation .sticky-date-slider .date div {
+  color: var(--p3-ink);
+  text-shadow: none;
+  background: var(--p3-white);
+  outline: none;
+}
+
+.unread-divider::before,
+.unread-divider::after { height: 2px; background: var(--p3-red); }
+.unread-divider span {
+  font-family: var(--p3-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--p3-red);
+}
+
+.MessageSender-module__senderName { font-family: var(--p3-display); font-weight: 700; font-style: italic; }
+
+/* Burbujas: paralelogramo con filo. Fuera quedan emojis, avisos, errores y programados */
+.message-container:not(.type-emoji, .type-action, .is-scheduled, .is-errored) .MessageContent-module__contents:not(.MessageContent-module__isErrored) {
+  isolation: isolate;
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--p3-cyan) calc(var(--p3-slant) + 6px), transparent 0);
+  clip-path: polygon(var(--p3-slant) 0, 100% 0, calc(100% - var(--p3-slant)) 100%, 0 100%);
+}
+.message-container:not(.type-emoji, .type-action, .is-scheduled, .is-errored) .MessageContent-module__contents:not(.MessageContent-module__isErrored)::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  z-index: -1;
+  background: linear-gradient(100deg, #12397f, #0b2457);
+  clip-path: polygon(calc(var(--p3-slant) + 4px) 0, 100% 0, calc(100% - var(--p3-slant)) 100%, 4px 100%);
+}
+.message-container:not(.type-emoji, .type-action, .is-scheduled, .is-errored) .MessageContent-module__contents.MessageContent-module__isSender:not(.MessageContent-module__isErrored) {
+  background: linear-gradient(270deg, var(--p3-white) calc(var(--p3-slant) + 6px), transparent 0);
+}
+.message-container:not(.type-emoji, .type-action, .is-scheduled, .is-errored) .MessageContent-module__contents.MessageContent-module__isSender:not(.MessageContent-module__isErrored)::before {
+  background: var(--bubble-out-bg);
+  clip-path: polygon(var(--p3-slant) 0, calc(100% - 4px) 0, calc(100% - var(--p3-slant) - 4px) 100%, 0 100%);
+}
+
+.type-emoji .MessageContent-module__contents { background: transparent; }
+.message-reaction-container { border-radius: 3px; }
+.LinkedMessage-module__linkedMessageContent { border-width: 0 0 0 3px; }
+.LinkedMessage-module__isSender .LinkedMessage-module__linkedMessageContent { border-width: 0 3px 0 0; }
+
+/* ============ 6. ESCRITURA Y BOTONES ============ */
+.ComposeMessage-module__input {
+  background: #071c48;
+  outline: 1px solid rgb(76 227 255 / .35);
+  outline-offset: -1px;
+  box-shadow: inset 4px 0 0 var(--p3-cyan);
+}
+.ComposeMessage-module__input:focus-within {
+  outline-color: var(--p3-cyan);
+  box-shadow: inset 4px 0 0 var(--p3-red);
+}
+
+.BrandSendButton-module__container,
+button.ComposeMessage-module__sendButton {
+  border-radius: 0;
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}
+
+.ScrollToBottom-module__scrollToBottom { border-radius: 3px; color: var(--p3-cyan); }
+
+kbd { background: rgb(76 227 255 / .18); border-radius: 2px; }
+
+/* ============ 7. REELS Y VIDEOS MAS PEQUENOS ============
+   Beeper escribe el tamano en linea con un tope de 400px de alto. Aqui solo se
+   reducen los que llegan a ese tope; el ancho sale de su propia proporcion.
+   Al hacer clic en el video se sigue abriendo en grande. Las fotos no cambian. */
+.MessageAttachment-module__videoContainer .video:is([style*="/ 400"], [style*="height: 400px"]),
+.message-attachments:not(.ig-carousel) > .UnresolvedMediaAttachment-module__container:is([style*="/ 400"], [style*="height: 400px"]) {
+  width: auto !important;
+  height: var(--p3-video-height) !important;
+}
+.message-attachments:not(.ig-carousel) > .UnresolvedMediaAttachment-module__container { align-self: flex-start; }
+.is-sender .message-attachments:not(.ig-carousel) > .UnresolvedMediaAttachment-module__container { align-self: flex-end; }
+.MessageAttachment-module__videoContainer .video-main { min-width: 0; }
+.message-container:not(.is-sender) .MessageAttachment-module__videoContainer .video-main { margin-left: 0; }
+.message-container:not(.is-sender) .MessageAttachment-module__videoContainer .video-container { justify-content: flex-start; }
+
+/* El boton "Haz clic para cargar" tiene que caber en la miniatura */
+.UnresolvedMediaAttachment-module__fauxButton {
+  min-height: 0;
+  max-width: calc(100% - 12px);
+  padding: 5px 8px;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+}
+.UnresolvedMediaAttachment-module__label { padding: 0; }
+
+/* ============ 8. SIN EL AVISO "¿TIENES COMENTARIOS?" ============
+   Oculta el boton de arriba a la derecha. Si abres los comentarios desde un
+   menu, el formulario sigue saliendo. Borra esta regla para recuperarlo. */
+.feedback-widget:not(.feedback-focused) { display: none; }
+
+/* ============ 9. BLUR DE PRIVACIDAD ============
+   Los mensajes salen borrosos hasta que pasas el mouse sobre la conversacion
+   (tambien se ven mientras escribes con el mouse ahi). La caja de escribir nunca
+   se difumina. La fuerza se cambia arriba, en --p3-blur-chat; el interruptor de
+   la seccion 10 lo enciende y lo apaga. */
+/* Va en cada mensaje y no en toda la lista a proposito: sobre la lista se
+   recalculaba en cada fotograma, el scroll iba lento y Beeper, que no llegaba a
+   registrar que subias, te devolvia al ultimo mensaje. */
+.conversation:not(:hover) .messages-list-content > div > div:not(.sticky-date-container) {
+  filter: blur(calc(var(--p3-blur-chat) * var(--p3-privacy)));
+}
+
+/* Opcional: lista de chats, nombre de arriba y panel de informacion.
+   Apagado con --p3-blur-list: 0px; pon 6px para difuminarlos tambien. */
+.sidebar-thread .ThreadListItem-module__wrapper:not(:hover) > .ThreadListItem-module__internal,
+.sidebar-thread .PinnedThreadListItem-module__wrapper:not(:hover) > *,
+.conversation:not(:hover) .thread-header-left,
+.right-thread .thread-info:not(:hover) > * {
+  filter: blur(var(--p3-blur-list));
+}
+
+/* ============ 10. INTERRUPTOR DEL BLUR (a la izquierda del emoji) ============
+   Cian con el ojo tachado = blur activado. Oscuro con el ojo abierto = apagado.
+   El CSS no puede guardar datos: al abrir Beeper empieza siempre activado.
+   Como funciona: hay dos zonas de clic superpuestas y arriba queda la que toca.
+   Pulsarla cambia --p3-privacy, y una transicion con un retraso enorme conserva
+   ese valor al soltar. 1.0001 es a proposito: con 1 no volveria a encenderse. */
+@property --p3-privacy { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+:root { --p3-privacy: 1; transition: --p3-privacy 0s 9999999s; }
+:root:has(.ComposeMessage-module__emojiPopup > div:active):not(:has(.Emoji-module__emojiPicker:active)) {
+  --p3-privacy: 0;
+  transition-delay: 0s;
+}
+:root:has(.ComposeMessage-module__emojiPopup:active):not(:has(.ComposeMessage-module__emojiPopup > div:active)) {
+  --p3-privacy: 1.0001;
+  transition-delay: 0s;
+}
+
+/* Solo responden el dibujo del interruptor y el emoji, no el hueco entre ellos */
+.ComposeMessage-module__emojiPopup { padding-left: 48px; pointer-events: none; }
+.ComposeMessage-module__emojiPopup .Emoji-module__emojiPicker { pointer-events: auto; }
+
+.ComposeMessage-module__emojiPopup::before,
+.ComposeMessage-module__emojiPopup > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 18px);
+  width: 44px;
+  height: 36px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.ComposeMessage-module__emojiPopup::before {
+  z-index: 1;
+  opacity: calc(1 - var(--p3-privacy));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath d='M7 9H42L37 27H2Z' fill='%230b2457' stroke='%235189d6'/%3E%3Cpath d='M8.4 11H22.4L18.6 25H4.6Z' fill='%23a9cbf3'/%3E%3Cg fill='none' stroke='%23a9cbf3' stroke-width='1.4'%3E%3Cpath d='M24.5 18q5.5-7 11 0q-5.5 7-11 0z'/%3E%3Ccircle cx='30' cy='18' r='1.3' fill='%23a9cbf3'/%3E%3C/g%3E%3C/svg%3E") center / 44px 36px no-repeat;
+}
+.ComposeMessage-module__emojiPopup > div::before {
+  z-index: calc(2 * round(var(--p3-privacy)));
+  opacity: var(--p3-privacy);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath d='M7 9H42L37 27H2Z' fill='%234ce3ff'/%3E%3Cpath d='M25.4 11H39.4L35.6 25H21.6Z' fill='%23001233'/%3E%3Cg fill='none' stroke='%23001233' stroke-width='1.5'%3E%3Cpath d='M8.5 18q5.5-7 11 0q-5.5 7-11 0z'/%3E%3Ccircle cx='14' cy='18' r='1.3' fill='%23001233'/%3E%3Cpath d='M10 23L18 13'/%3E%3C/g%3E%3C/svg%3E") center / 44px 36px no-repeat;
+}
+.ComposeMessage-module__emojiPopup:hover:not(:has(.Emoji-module__emojiPicker:hover))::before,
+.ComposeMessage-module__emojiPopup > div:hover:not(:has(.Emoji-module__emojiPicker:hover))::before { filter: brightness(1.2); }
